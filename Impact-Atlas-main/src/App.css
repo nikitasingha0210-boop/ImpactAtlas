@@ -1,0 +1,506 @@
+    :root {
+      --bg: #050810;
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-2: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-hover: rgba(255, 255, 255, 0.07);
+      --glass-active: rgba(255, 255, 255, 0.10);
+      --text-1: rgba(255, 255, 255, 0.95);
+      --text-2: rgba(255, 255, 255, 0.55);
+      --text-3: rgba(255, 255, 255, 0.28);
+      --accent: #00D4AA;
+      --accent-dim: rgba(0, 212, 170, 0.12);
+      --accent-glow: rgba(0, 212, 170, 0.25);
+      --critical: #FF4D4D;
+      --critical-dim: rgba(255, 77, 77, 0.12);
+      --high: #FFB020;
+      --high-dim: rgba(255, 176, 32, 0.12);
+      --moderate: #00D4AA;
+      --radius-lg: 20px;
+      --radius-sm: 12px;
+      --blur: blur(24px) saturate(180%) brightness(1.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* TYPOGRAPHY */
+    h1,
+    h2,
+    h3,
+    .fraunces {
+      font-family: 'Fraunces', serif;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    /* MESH BACKGROUND */
+    .mesh-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(80px);
+    }
+
+    .blob-1 {
+      background: rgba(0, 180, 140, 0.12);
+      animation: blob1 25s alternate infinite ease-in-out;
+    }
+
+    .blob-2 {
+      background: rgba(30, 60, 180, 0.10);
+      animation: blob2 30s alternate infinite ease-in-out;
+    }
+
+    .blob-3 {
+      background: rgba(100, 30, 160, 0.08);
+      animation: blob3 20s alternate infinite ease-in-out;
+    }
+
+    @keyframes blob1 {
+      0% {
+        top: 20%;
+        left: 30%;
+      }
+
+      100% {
+        top: 60%;
+        left: 70%;
+      }
+    }
+
+    @keyframes blob2 {
+      0% {
+        top: 50%;
+        left: 60%;
+      }
+
+      100% {
+        top: 20%;
+        left: 30%;
+      }
+    }
+
+    @keyframes blob3 {
+      0% {
+        top: 70%;
+        left: 20%;
+      }
+
+      100% {
+        top: 40%;
+        left: 60%;
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      opacity: 0.02;
+      pointer-events: none;
+      background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+    }
+
+    /* LIQUID GLASS RULES */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .glass-hover {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-hover:hover {
+      background: var(--glass-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 212, 170, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .accent-glass {
+      background: var(--accent-dim);
+      border: 1px solid rgba(0, 212, 170, 0.25);
+      box-shadow: 0 0 40px rgba(0, 212, 170, 0.12);
+    }
+
+    .critical-glass {
+      background: rgba(255, 77, 77, 0.08);
+      border: 1px solid rgba(255, 77, 77, 0.25);
+    }
+
+    /* NAVBAR STYLES */
+    #navbar {
+      background: var(--bg) !important;
+    }
+
+
+    /* ACCESSIBILITY FOCUS STYLES */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      box-shadow: 0 0 0 4px rgba(0, 212, 170, 0.3);
+      border-radius: 4px;
+    }
+
+    /* FIX INVISIBLE CARET IN INPUTS */
+    input,
+    textarea,
+    select,
+    .input-field,
+    .input {
+      caret-color: var(--text-1);
+    }
+
+    select,
+    .select,
+    select.input-field {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: rgba(255, 255, 255, 0.06);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='rgba(255,255,255,0.82)' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+      background-position: calc(100% - 14px) 50%;
+      background-size: 12px 8px;
+      background-repeat: no-repeat;
+      color: var(--text-1);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      padding-right: 36px;
+    }
+
+    select:hover,
+    .select:hover,
+    select.input-field:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    select:focus,
+    .select:focus,
+    select.input-field:focus {
+      border-color: var(--accent);
+      box-shadow:
+        0 0 0 3px rgba(0, 212, 170, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    select option,
+    .select option,
+    select.input-field option,
+    select optgroup,
+    .select optgroup,
+    select.input-field optgroup {
+      color: rgba(255, 255, 255, 0.92);
+      background: #0b121a;
+    }
+
+    select.select-open,
+    .select.select-open,
+    select.input-field.select-open {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 6.5L6 1.5L11 6.5' stroke='rgba(255,255,255,0.92)' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+    }
+
+    .btn:focus-visible,
+    .input-field:focus-visible {
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 8px 16px;
+      z-index: 10000;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* UTILITIES */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-pad {
+      padding: 120px 24px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .flex-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .items-center {
+      align-items: center;
+    }
+
+    .justify-center {
+      justify-content: center;
+    }
+
+    .justify-between {
+      justify-content: space-between;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 14px;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-dim);
+      border: 1px solid rgba(0, 212, 170, 0.4);
+      color: var(--accent);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-primary:hover {
+      background: rgba(0, 212, 170, 0.25);
+      box-shadow: 0 0 32px rgba(0, 212, 170, 0.25);
+    }
+
+    .btn-google {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-1);
+      backdrop-filter: blur(12px);
+      gap: 8px;
+    }
+
+    .btn-google:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text-2);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      color: var(--text-1);
+    }
+
+    /* ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    /* BADGE STYLES */
+    .badge-cat {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(0, 212, 170, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 170, 0.25);
+      font-family: Outfit;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-role {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(74, 144, 217, 0.12);
+      color: rgba(74, 144, 217, 1);
+      border: 1px solid rgba(74, 144, 217, 0.25);
+      font-family: Outfit;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-moderate {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(0, 212, 170, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 170, 0.25);
+      font-family: Outfit;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-high {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 176, 32, 0.12);
+      color: var(--high);
+      border: 1px solid rgba(255, 176, 32, 0.25);
+      font-family: Outfit;
+      letter-spacing: 0.05em;
+    }
+
+    /* BUTTON VARIANTS */
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor-dot,
+    .cursor-outline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      z-index: 2147483647;
+      pointer-events: none !important;
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .cursor-outline {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(0, 212, 170, 0.4);
+      transition: width 0.2s ease-out, height 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s, top 0.15s ease-out, left 0.15s ease-out;
+    }
+
+
+
+    .cursor-outline.hover-active {
+      width: 50px;
+      height: 50px;
+      background-color: rgba(0, 212, 170, 0.08);
+      border-color: rgba(0, 212, 170, 0.8);
+    }
+
+    #map {
+      height: 150px;
+      border-radius: var(--radius-sm);
+      z-index: 1;
+    }
+
+    .leaflet-dark-popup .leaflet-popup-content-wrapper {
+      background: rgba(5, 8, 16, 0.95);
+      color: #fff;
+      border: 1px solid rgba(0, 212, 170, 0.4);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .leaflet-dark-popup .leaflet-popup-tip {
+      background: rgba(5, 8, 16, 0.95);
+    }
+
+    .leaflet-dark-popup .leaflet-popup-close-button {
+      color: rgba(255, 255, 255, 0.4);
+    }
+  </style>

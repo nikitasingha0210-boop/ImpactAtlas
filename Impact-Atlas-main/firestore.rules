@@ -1,0 +1,124 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profileDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function hasProfile() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function userRole() {
+      return hasProfile() ? profileDoc().data.role : null;
+    }
+
+    function isAdmin() {
+      return signedIn() && userRole() == "Admin";
+    }
+
+    function isVolunteer() {
+      return signedIn() && userRole() == "Volunteer";
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      allow create: if isSelf(uid)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role in ["Donor", "Volunteer", "Admin"];
+      allow update: if isSelf(uid) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /needs/{needId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /alerts/{alertId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /volunteers/{volunteerId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /assignments/{assignmentId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.volunteerUid == request.auth.uid);
+      allow create: if isAdmin();
+      allow update: if isAdmin()
+        || (signedIn()
+          && resource.data.volunteerUid == request.auth.uid
+          && request.resource.data.volunteerUid == resource.data.volunteerUid);
+      allow delete: if isAdmin();
+    }
+
+    match /volunteerTasks/{taskId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.assignedVolunteerUid == request.auth.uid);
+      allow create: if isAdmin()
+        || (isVolunteer()
+          && request.resource.data.assignedVolunteerUid == request.auth.uid);
+      allow update: if isAdmin()
+        || (isVolunteer()
+          && resource.data.assignedVolunteerUid == request.auth.uid
+          && request.resource.data.assignedVolunteerUid == resource.data.assignedVolunteerUid);
+      allow delete: if isAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.userUid == request.auth.uid;
+      allow update: if isAdmin()
+        || (signedIn()
+          && resource.data.userUid == request.auth.uid
+          && request.resource.data.userUid == resource.data.userUid);
+      allow delete: if isAdmin();
+    }
+
+    match /donations/{donationId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.userUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.userUid == request.auth.uid
+        && request.resource.data.amount is number
+        && request.resource.data.amount >= 100;
+      allow update, delete: if isAdmin();
+    }
+
+    match /states/{stateId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /blogPosts/{postId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /faq/{faqId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /leaderboard/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
